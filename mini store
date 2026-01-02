@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretty Picks – Girls Mini Store</title>
+
+  <style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif
+  }
+
+ body{
+  background:linear-gradient(to right,#e6f7f9,#f0fbfc);
+  color:#333;
+}
+
+
+  /* HEADER */
+ header{
+  background:linear-gradient(135deg,#00b4d8,#48cae4);
+  padding:18px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#fff;
+  gap:20px;
+}
+
+  .logo-img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#fff;
+  padding:6px;
+  margin-right:15px;
+}
+
+  .header-left{
+  display:flex;
+  align-items:center;
+  flex:1;
+}
+
+  header h1{
+  font-size:2.1rem;
+  margin:0;
+  letter-spacing:1px;
+}
+
+  header p{
+  font-size:.95rem;
+  margin-top:4px;
+  opacity:.95;
+}
+
+  .quote{
+  font-style:italic;
+  font-size:.9rem;
+  margin-top:6px;
+  opacity:.9;
+}
+
+  .offer{
+  margin-top:8px;
+  display:inline-block;
+  background:#ffffff;
+  color:#0077b6;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:.8rem;
+  font-weight:600;
+}
+
+
+
+/* RIGHT SIDE */
+.header-right{
+  flex:1;
+  text-align:right;
+}
+
+.header-right p{
+  margin:4px 0;
+  font-size:.85rem;
+}
+
+/* DM LINKS */
+.dm-link{
+  display:inline-block;
+  margin:4px 6px;
+  padding:6px 14px;
+  background:#ffffff;
+  color:#0077b6;
+  border-radius:20px;
+  font-size:.85rem;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.dm-link:hover{
+  background:#caf0f8;
+  text-decoration:none;
+}
+
+  /* NAVBAR */
+  nav{
+     background:#caf0f8;
+    padding:14px;
+    text-align:center;
+  }
+
+  nav a{
+    cursor:pointer;
+    margin:0 14px;
+    text-decoration:none;
+     color:#0077b6;
+    font-weight:600;
+    font-size:.95rem;
+  }
+
+  nav a:hover{
+      color:#023e8a;
+    text-decoration:underline
+  }
+
+  /* CONTAINER */
+  .container{
+    max-width:1200px;
+    margin:auto;
+    padding:35px 20px
+  }
+
+  .catalogue{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:28px
+  }
+
+  /* CARD */
+  .card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(0,180,216,.18);
+    transition:.35s;
+    position:relative
+  }
+
+  .card:hover{
+    transform:translateY(-8px) scale(1.01);
+     box-shadow:0 18px 35px rgba(0,180,216,.28);
+  }
+
+  .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+     background:#00b4d8;
+    color:#fff;
+    padding:6px 14px;
+    border-radius:18px;
+    font-size:.75rem;
+    font-weight:600
+  }
+
+  .out{
+    background:#888
+  }
+
+  .card img{
+    width:100%;
+    height:220px;
+    object-fit:cover
+  }
+
+  .card-content{
+    padding:20px;
+    text-align:center
+  }
+
+  .card-content h3{
+    color:#0077b6;
+    margin-bottom:6px
+  }
+
+  .card-content p{
+    font-size:.95rem;
+    margin-bottom:8px;
+    color:#555
+  }
+
+  .old-price{
+    text-decoration:line-through;
+    color:#999;
+    font-size:.85rem
+  }
+
+  .price{
+    font-weight:700;
+    font-size:1.1rem;
+    margin-top:4px;
+    color:#023e8a;
+  }
+
+  .discount{
+    color:#00b4d8;
+    font-size:.9rem;
+    font-weight:600;
+    margin-top:2px
+  }
+
+  .stock{
+    margin-top:6px;
+    font-size:.85rem;
+    font-weight:600
+  }
+
+  .in{color:#2d9c4b}
+  .limited{color:#ff9f1c}
+  .out-stock{color:#e63946}
+
+  /* FOOTER */
+  footer{
+    background:#caf0f8;
+    padding:28px 15px;
+    text-align:center;
+    font-size:.95rem
+  }
+
+  .dm-link{
+    margin:0 12px;
+    text-decoration:none;
+    color:#0077b6;
+    font-weight:600
+  }
+
+  .dm-link:hover{
+    text-decoration:underline
+  }
+</style>
+
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-left">
+    <img class="logo-img" src="logo.png" alt="Pretty Picks Logo">
+
+    <div class="brand-text">
+      <h1>Twirl Ties</h1>
+      <p>Trendy Hair Accessories & Cute Essentials ✨</p>
+      <div class="quote">"Good hair days start with cute accessories"</div>
+      <div class="offer" id="offerText">🔥 Hot Deals 🔥</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <a href="https://www.instagram.com/_twirl_ties_/" target="_blank" class="dm-link">📸 Instagram DM</a>
+    <br><br><a href="https://wa.me/918190067891" target="_blank" class="dm-link">💬 WhatsApp DM</a>
+
+    <div class="purchase-info">
+      <p>Minimum Purchase ₹99</p>
+      <p>Above ₹149 Free Gift 🎁</p>
+      <p>Above ₹499 Free Shipping 🚚</p>
+    </div>
+  </div>
+</header>
+
+
+<!-- CATEGORY NAVIGATION -->
+<nav>
+  <a onclick="filterProducts('all')">All</a>
+  <a onclick="filterProducts('trending')">Trending</a>
+  <a onclick="filterProducts('combo')">Combo</a>
+  <a onclick="filterProducts('under99')">Under ₹99</a>
+</nav>
+
+
+<div class="container">
+  <div class="catalogue" id="all">
+    <!-- PRODUCT CARDS GO HERE -->
+  </div>
+</div>
+
+<div class="container">
+  <div class="catalogue" id="all">
+
+    
+    <!-- PRODUCT 1 -->
+    <div class="card" data-stock="2"  data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="kdclip1.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>kids Clip</h3>
+        <p>Avalaiable colors 6</p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹15 Per pair</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+    <!-- PRODUCT 2 -->
+    <div class="card" data-stock="2" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="kdclip2.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Unicorn kids Hairpin</h3>
+        <p>Available Color 5</p>
+        <div class="old-price">₹40</div>
+        <div class="price">₹35 Per pair</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="card" data-stock="12" data-category="trending">
+      <span class="tag">Best Seller</span>
+      <img src="clip1.jpg" alt="Hair Clips">
+      <div class="card-content">
+        <h3>Mini Glossy catch Clip</h3>
+        <p>Perfect for daily wear & parties</p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹10 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="card" data-stock="4" data-category="trending">
+      <span class="tag">Trending</span>
+      <img src="clip2.jpg" alt="Hair Bands">
+      <div class="card-content">
+        <h3>Glitter Flower Clip</h3>
+        <p>Medium Size </p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹15 Per peice</div>
+        <div class="discount">47% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 5 -->
+    <div class="card" data-stock="4" data-category="trending">
+      <span class="tag">Trending</span>
+      <img src="clip3.jpg" alt="Hair Bands">
+      <div class="card-content">
+        <h3>Cute Flower Clip</h3>
+        <p>colorful & comfortable</p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹10 Per peice</div>
+        <div class="discount">47% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 6 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="clip4.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Patterned Elephant </h3>
+        <p>Trending & Colourful</p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹10 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 7 -->
+    <div class="card" data-stock="2" data-category="trending">
+      <span class="tag">Limited</span>
+      <img src="clip5.0.jpg" alt="Hair Bows">
+      <div class="card-content">
+        <h3>Medium Flower Clip</h3>
+        <p>Perfect for kids & teens</p>
+        <div class="old-price">₹20</div>
+        <div class="price">₹15 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 8 -->
+    <div class="card" data-stock="2" data-category="trending">
+      <span class="tag">Limited</span>
+      <img src="clip5.jpg" alt="Hair Bows">
+      <div class="card-content">
+        <h3>Glass Big Flower Clip</h3>
+        <p>Premium & Attractive</p>
+        <div class="old-price">₹35</div>
+        <div class="price">₹25 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="clip11.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Professional catch</h3>
+        <p>Available Matt and Glossy finish</p>
+        <div class="old-price">₹30</div>
+        <div class="price">₹23 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 10 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="clip12.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Double Flower Clip</h3>
+        <p>Strong & Stylish</p>
+        <div class="old-price">₹30</div>
+        <div class="price">₹27 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 11 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="clip13.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Ziz-Zak Medium</h3>
+        <p>comfy all day</p>
+        <div class="old-price">₹30</div>
+        <div class="price">₹25 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 12 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="band1.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Fashion Headbands</h3>
+        <p>Pattern</p>
+        <div class="old-price">₹18</div>
+        <div class="price">₹15 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 13 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="band2.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Fashion Headbands</h3>
+        <p>Gliter finish</p>
+        <div class="old-price">₹18</div>
+        <div class="price">₹15 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 14 -->
+    <div class="card" data-stock="7" data-category="trending">
+      <span class="tag">New Arrival</span>
+      <img src="band3.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Fashion Headbands</h3>
+        <p>Pastel colors</p>
+        <div class="old-price">₹15</div>
+        <div class="price">₹11 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 15 -->
+    <div class="card" data-stock="7" data-category="combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb11.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Cute combo</h3>
+        <p>Glass and Mat finish</p>
+        <div class="old-price">₹40</div>
+        <div class="price">₹38 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 16 -->
+    <div class="card" data-stock="2" data-category="combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb1.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Fashion combo</h3>
+        <p>Stylish & comfy all day</p>
+        <div class="old-price">₹45</div>
+        <div class="price">₹40 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 17 -->
+    <div class="card" data-stock="2" data-category="combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb2.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Glitter and Glass combo</h3>
+        <p>Perfect for Occussion</p>
+        <div class="old-price">₹30</div>
+        <div class="price">₹25 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 18 -->
+    <div class="card" data-stock="2" data-category="combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb3.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Fashion Clip</h3>
+        <p>All in one Combo</p>
+        <div class="old-price">₹40</div>
+        <div class="price">₹35 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 19 -->
+    <div class="card" data-stock="2" data-category="combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb4.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Matching Combo</h3>
+        <p>profession and cute</p>
+        <div class="old-price">₹30</div>
+        <div class="price">₹28 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 20 -->
+    <div class="card" data-stock="2" data-category="combo under99">
+      <span class="tag">Trending</span>
+      <img src="cb5.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Best combo</h3>
+        <p>perfect for teens</p>
+        <div class="old-price">₹50</div>
+        <div class="price">₹48 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 21 -->
+    <div class="card" data-stock="2" data-category="trending combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb21.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Ruby Rush</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹100</div>
+        <div class="price">₹89 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 22 -->
+    <div class="card" data-stock="2" data-category="trending combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb22.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Forest Fusion</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹85</div>
+        <div class="price">₹75 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 23 -->
+    <div class="card" data-stock="2" data-category="trending combo under99">
+      <span class="tag">New Arrival</span>
+      <img src="cb31.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Purple Pulse</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹95</div>
+        <div class="price">₹89 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+    <!-- PRODUCT 24 -->
+    <div class="card" data-stock="2" data-category="trending combo">
+      <span class="tag">New Arrival</span>
+      <img src="cb32.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Oceanic Flow</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹140</div>
+        <div class="price">₹110 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+    <!-- PRODUCT 25-->
+    <div class="card" data-stock="2" data-category="trending combo">
+      <span class="tag">New Arrival</span>
+      <img src="cb33.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Golden Elegance</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹125</div>
+        <div class="price">₹105 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+    <!-- PRODUCT 26 -->
+    <div class="card" data-stock="20" data-category="trending combo">
+      <span class="tag">New Arrival</span>
+      <img src="cb34.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Blush Bliss</h3>
+        <p>Mom and Daughter Combo</p>
+        <div class="old-price">₹160</div>
+        <div class="price">₹149 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+    <!-- PRODUCT 27 -->
+    <div class="card" data-stock="20" data-category="trending combo">
+      <span class="tag">New Arrival</span>
+      <img src="cb35.jpg" alt="Headbands">
+      <div class="card-content">
+        <h3>Blush Bliss</h3>
+        <p>Big Saver Mom and Daughter Combo</p>
+        <div class="old-price">₹200</div>
+        <div class="price">₹160 Per peice</div>
+        <div class="discount">50% OFF</div>
+        <div class="stock"></div>
+      </div>
+    </div>
+
+    
+
+    
+
+    <!-- Add more products here... -->
+
+  </div>
+</div>
+
+<footer>
+  💌 Just DM to place your order | Cute styles at sweeter prices 💖<br><br>
+  <a href="https://www.instagram.com/_twirl_ties_/" target="_blank" class="dm-link">📸 Instagram DM</a>
+  <a class="dm-link" href="https://wa.me/918190067891" target="_blank">💬 WhatsApp DM</a><br><br>
+  © 2025 Pretty Picks | Made with 💕 for all girls
+</footer>
+
+<!-- AUTO STOCK SCRIPT -->
+<script>
+/* FILTER */
+function filterProducts(category){
+  document.querySelectorAll('.card').forEach(card=>{
+    const categories = card.getAttribute('data-category');
+
+    if(category === 'all'){
+      card.style.display = 'block';
+    } 
+    else if(categories && categories.includes(category)){
+      card.style.display = 'block';
+    } 
+    else{
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* STOCK + DISCOUNT + OFFER */
+let maxDiscount = 0;
+
+document.querySelectorAll('.card').forEach(card=>{
+  const qty = parseInt(card.dataset.stock);
+  const stockEl = card.querySelector('.stock');
+
+  const oldP = parseInt(card.querySelector('.old-price').innerText.replace('₹',''));
+  const newP = parseInt(card.querySelector('.price').innerText.replace('₹',''));
+
+  const discount = Math.round(((oldP - newP) / oldP) * 100);
+  card.querySelector('.discount').innerText = `${discount}% OFF`;
+
+  if(discount > maxDiscount) maxDiscount = discount;
+
+  if(qty === 0){
+    stockEl.textContent = '✖ Out of Stock';
+    stockEl.className = 'stock out-stock';
+  } else if(qty <= 3){
+    stockEl.textContent = '⚠ Limited Stock';
+    stockEl.className = 'stock limited';
+  } else {
+    stockEl.textContent = '✔ In Stock';
+    stockEl.className = 'stock in';
+  }
+});
+
+/* HEADER OFFER */
+/* document.getElementById('offerText').innerText =
+  `🔥 Flat up to ${maxDiscount}% OFF 🔥`; */
+</script>
+
+
+</body>
+</html>
